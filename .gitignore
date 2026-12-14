@@ -1,0 +1,10 @@
+.gradle/
+build/
+.idea/
+.intellijPlatform/
+*.iml
+out/
+local.properties
+
+# RestPilot runtime output
+/restpilot/

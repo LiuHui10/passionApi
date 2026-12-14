@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>passionApi</title>
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body>
+<div class="app">
+    <header class="topbar">
+        <div class="brand">
+            <div class="logo" aria-hidden="true"><img src="data:image/png;base64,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" alt="passionApi" style="width:30px;height:auto;display:block;"/></div>
+            <div class="brand-text">
+                <strong>passionApi</strong>
+                <span>接口工作台</span>
+            </div>
+        </div>
+
+        <div class="searchbox">
+            <span class="search-icon" id="searchIcon"></span>
+            <input id="searchInput" type="text" placeholder="搜索接口、路径或控制器…" spellcheck="false" autocomplete="off" title="搜索接口、路径或控制器（Ctrl+K）"/>
+            <kbd>Ctrl K</kbd>
+        </div>
+
+        <div class="top-actions">
+            <div class="env-pill" title="切换当前环境">
+                <span class="env-dot"></span>
+                <select id="envSelect" title="切换当前环境"></select>
+            </div>
+            <button class="btn ghost" id="btnScan" title="扫描项目：只把新接口补充到 .passionApi">
+                <span class="ico" id="scanIcon"></span><span class="btn-label">扫描</span>
+            </button>
+            <button class="btn ghost" id="btnExport" title="导出全部接口文档">
+                <span class="ico" id="exportIcon"></span><span class="btn-label">导出</span>
+            </button>
+            <button class="btn icon" id="btnGitignoreTop" data-action="gitignore" title="把 .passionApi 加入 .gitignore"></button>
+            <button class="btn icon" id="btnSettings" title="打开设置中心"></button>
+        </div>
+    </header>
+
+    <main class="main">
+        <aside class="rail">
+            <div class="rail-head">
+                <div class="rail-title">接口列表 <span class="count" id="epCount">0</span></div>
+                <div class="rail-project" id="projectChip" title="当前项目"></div>
+                <div class="rail-tools">
+                    <button class="mini-btn" id="btnExpandAll" title="展开全部接口"></button>
+                    <button class="mini-btn" id="btnCollapseAll" title="折叠全部接口"></button>
+                </div>
+            </div>
+            <div class="progress" id="scanProgress"><div class="progress-bar"></div></div>
+            <div class="filters" id="filters"></div>
+            <div class="tree" id="tree"></div>
+            <div class="history" id="history"></div>
+        </aside>
+
+        <section class="detail" id="detail"></section>
+    </main>
+
+    <div class="scrim" id="scrim"></div>
+    <aside class="drawer" id="drawer">
+        <div class="drawer-head">
+            <div>
+                <div class="drawer-eyebrow">PROJECT SETTINGS · PASSIONAPI</div>
+                <div class="drawer-title">设置中心</div>
+                <div class="drawer-subtitle">按项目保存在 <code>.passionApi/settings.json</code></div>
+            </div>
+            <button class="icon-btn" id="drawerClose" title="关闭设置"></button>
+        </div>
+        <div class="drawer-body" id="drawerBody"></div>
+        <div class="drawer-foot">
+            <div class="foot-status">
+                <span class="status-dot"></span>
+                <span id="settingsSaveState" data-tone="ok">已自动保存到 .passionApi</span>
+            </div>
+            <div class="foot-actions">
+                <button class="btn ghost small" data-action="openDataDir" title="打开 .passionApi 数据目录">
+                    <span class="ico" id="drawerDataIcon"></span> 打开目录
+                </button>
+                <button class="btn ghost small" data-action="gitignore" title="把 .passionApi 加入 .gitignore">
+                    <span class="ico" id="drawerSaveIcon"></span> 加入 .gitignore
+                </button>
+            </div>
+            <span class="version">v<b id="versionText">1.0.0</b></span>
+        </div>
+    </aside>
+
+    <div class="toasts" id="toasts"></div>
+</div>
+
+<script>/*__BRIDGE__*/</script>
+<script>
+window.addEventListener('error', function (event) {
+    if (document.getElementById('passionApiFatal')) return;
+    var panel = document.createElement('div');
+    panel.id = 'passionApiFatal';
+    panel.style.cssText = 'position:fixed;inset:0;z-index:9999;overflow:auto;padding:28px;background:#0b1118;color:#ffb4b4;font:12px/1.6 Consolas,monospace;white-space:pre-wrap;';
+    panel.textContent = 'passionApi 页面加载失败\n\n' + (event.message || event.error || '未知错误') +
+        ' @ ' + (event.filename || '') + ':' + (event.lineno || 0) +
+        '\n\n请查看 Help → Show Log in Explorer 中的 idea.log，或重启 IDE 后重试。';
+    document.body.appendChild(panel);
+});
+</script>
+<script>window.BOOTSTRAP = /*__BOOTSTRAP__*/;</script>
+<script>/*__JS__*/</script>
+</body>
+</html>

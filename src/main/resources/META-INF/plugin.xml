@@ -1,0 +1,62 @@
+<idea-plugin require-restart="false">
+    <id>com.passionapi.idea</id>
+    <name>passionApi</name>
+    <version>1.0.2</version>
+    <vendor url="https://gitee.com/liuhui0309/passion-api">passionApi Studio</vendor>
+
+    <description><![CDATA[
+      <p><b>passionApi</b> is an API workbench for Spring MVC / JAX-RS projects: scan endpoints, debug them right inside
+      the IDE, and persist endpoints, parameters and settings per project in the <code>.passionApi</code> directory.
+      It supports one-click endpoint scanning with incremental caching, parameter memory, line-marker shortcuts,
+      source navigation, and exporting docs as Markdown, standalone HTML or OpenAPI 3.0 JSON.</p>
+      <p><b>passionApi</b> 是一个面向 Spring MVC / JAX-RS 项目的接口工作台：扫描项目接口、在 IDE 内直接调试，
+      并把接口、参数和设置按项目保存在 <code>.passionApi</code> 目录里。</p>
+      <ul>
+        <li><b>接口落盘</b>：首次扫描写入 <code>.passionApi/apis.json</code>，之后只增量补充新接口，启动直接读取缓存。</li>
+        <li><b>参数记忆</b>：每个接口填过的参数、Body、URL 自动保存到 <code>.passionApi/params.json</code>，重启不丢。</li>
+        <li><b>设置随项目</b>：环境、Base URL、全局请求头、变量、常用参数保存在 <code>.passionApi/settings.json</code>。</li>
+        <li><b>行标记按钮</b>：接口方法左侧显示 passionApi 按钮，点击即可在插件内测试；悬停有简短中文提示。</li>
+        <li><b>源码互跳</b>：插件内一键定位到接口代码位置，代码行标记一键回到插件测试页。</li>
+        <li><b>文档导出</b>：一键导出 Markdown、独立 HTML 与 OpenAPI 3.0 JSON。</li>
+        <li><b>版本库友好</b>：一键把整个 <code>.passionApi</code> 目录写入 <code>.gitignore</code>。</li>
+      </ul>
+      <p>界面基于 JCEF 渲染，自动跟随 IDE 明暗主题。</p>
+    ]]></description>
+
+    <change-notes><![CDATA[
+      <ul>
+        <li>1.0.1 · 移除计划移除的 API（JBCefJSQuery.create 改用 JBCefBrowserBase 重载、主题判断改用 JBColor.isBright）；声明为动态插件，启用/禁用无需重启 IDE；兼容范围放宽至 2024.1 及以后（字节码降级到 Java 17）。</li>
+        <li>1.0.0 · 更名为 passionApi：项目级 <code>.passionApi</code> 存储、增量接口缓存、参数与设置持久化、行标记按钮、设置中心与 .gitignore 一键忽略。</li>
+      </ul>
+    ]]></change-notes>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.java</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="passionApi"
+                    anchor="right"
+                    icon="/icons/passionapi-13.svg"
+                    factoryClass="com.passionapi.ui.PassionApiToolWindowFactory"/>
+        <notificationGroup id="passionApi" displayType="BALLOON"/>
+        <codeInsight.lineMarkerProvider language="JAVA"
+                                        implementationClass="com.passionapi.ui.PassionApiLineMarkerProvider"/>
+    </extensions>
+
+    <actions>
+        <action id="PassionApi.Open"
+                class="com.passionapi.ui.OpenPassionApiAction"
+                text="打开 passionApi 接口工作台"
+                description="打开 passionApi 工具窗口">
+            <add-to-group group-id="ToolsMenu" anchor="first"/>
+        </action>
+        <action id="PassionApi.AddToGitIgnore"
+                class="com.passionapi.git.AddToGitIgnoreAction"
+                text="passionApi：把 .passionApi 加入 .gitignore"
+                description="将 passionApi 保存在项目里的 .passionApi 目录加入 .gitignore">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+    </actions>
+
+    <idea-version since-build="241" until-build="253.*"/>
+</idea-plugin>
